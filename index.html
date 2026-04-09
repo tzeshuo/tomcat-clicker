@@ -2,241 +2,25 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Student Response System</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clicker Home</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: 'Segoe UI', sans-serif;
-      background: #f0f4f8;
-      min-height: 100vh;
-      padding: 32px 16px;
-      color: #1a202c;
-    }
-
-    h1 { text-align: center; font-size: 1.8rem; margin-bottom: 8px; color: #2d3748; }
-    .subtitle { text-align: center; color: #718096; margin-bottom: 32px; font-size: 0.95rem; }
-
-    .tabs { display: flex; justify-content: center; gap: 8px; margin-bottom: 28px; }
-    .tab-btn {
-      padding: 8px 24px; border: 2px solid #4a90d9; border-radius: 20px;
-      background: white; color: #4a90d9; font-weight: 600; cursor: pointer;
-      font-size: 0.9rem; transition: all 0.2s;
-    }
-    .tab-btn.active, .tab-btn:hover { background: #4a90d9; color: white; }
-
-    .container { max-width: 680px; margin: 0 auto; }
-    .panel { display: none; }
-    .panel.active { display: block; }
-
-    .question-card {
-      background: white; border-radius: 12px; padding: 24px;
-      margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.07);
-      border-left: 4px solid #4a90d9;
-    }
-    .question-card h3 {
-      color: #4a90d9; margin-bottom: 6px; text-transform: uppercase;
-      letter-spacing: 0.05em; font-size: 0.78rem;
-    }
-    .question-card p { font-size: 1.05rem; font-weight: 500; margin-bottom: 16px; color: #2d3748; }
-
-    .choices { display: flex; gap: 10px; flex-wrap: wrap; }
-    .choice-btn {
-      padding: 10px 22px; border-radius: 8px; border: 2px solid #e2e8f0;
-      background: white; font-size: 1rem; font-weight: 600; cursor: pointer;
-      text-transform: uppercase; transition: all 0.15s; color: #4a5568;
-    }
-    .choice-btn:hover { border-color: #4a90d9; color: #4a90d9; background: #ebf4ff; }
-    .choice-btn.selected { background: #4a90d9; border-color: #4a90d9; color: white; }
-    .choice-btn.submitted { opacity: 0.5; cursor: not-allowed; }
-
-    .submit-btn {
-      margin-top: 14px; padding: 10px 28px; background: #38a169; color: white;
-      border: none; border-radius: 8px; font-size: 0.95rem; font-weight: 600;
-      cursor: pointer; display: none; transition: background 0.2s;
-    }
-    .submit-btn:hover { background: #2f855a; }
-
-    .feedback {
-      margin-top: 12px; padding: 10px 14px; border-radius: 8px;
-      font-size: 0.9rem; display: none;
-    }
-    .feedback.success { background: #c6f6d5; color: #276749; display: block; }
-    .feedback.error   { background: #fed7d7; color: #9b2c2c; display: block; }
-
-    .results-card {
-      background: white; border-radius: 12px; padding: 24px;
-      margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.07);
-    }
-    .results-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 16px; color: #2d3748; }
-    .bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
-    .bar-label { width: 28px; font-weight: 700; text-transform: uppercase; color: #4a5568; }
-    .bar-track { flex: 1; background: #edf2f7; border-radius: 6px; height: 26px; overflow: hidden; }
-    .bar-fill { height: 100%; background: #4a90d9; border-radius: 6px; transition: width 0.5s ease; min-width: 2px; }
-    .bar-count { width: 40px; text-align: right; font-weight: 600; color: #2d3748; font-size: 0.9rem; }
-
-    .refresh-btn {
-      display: block; margin: 0 auto 24px; padding: 9px 24px;
-      background: white; border: 2px solid #4a90d9; color: #4a90d9;
-      border-radius: 8px; font-weight: 600; cursor: pointer; transition: all 0.2s;
-    }
-    .refresh-btn:hover { background: #4a90d9; color: white; }
-    .loading { text-align: center; color: #a0aec0; padding: 40px 0; }
+    body { font-family: Segoe UI, Arial, sans-serif; background: #f7fafc; margin: 0; padding: 32px; color: #1a202c; }
+    .card { max-width: 680px; margin: 0 auto; background: #fff; border-radius: 12px; padding: 24px; box-shadow: 0 2px 10px rgba(0,0,0,.08); }
+    h1 { margin-top: 0; }
+    .links { display: flex; gap: 12px; margin-top: 16px; }
+    a { text-decoration: none; padding: 10px 14px; background: #3182ce; color: #fff; border-radius: 8px; font-weight: 600; }
+    a.secondary { background: #4a5568; }
   </style>
 </head>
 <body>
-
-<h1>📝 Student Response System</h1>
-<p class="subtitle">Select your answer for each question below</p>
-
-<div class="tabs">
-  <button class="tab-btn active" onclick="switchTab('quiz')">Quiz</button>
-  <button class="tab-btn" onclick="switchTab('results')">Results</button>
-</div>
-
-<div class="container">
-  <div id="quiz-panel" class="panel active">
-    <div id="questions-container"><p class="loading">Loading questions…</p></div>
+  <div class="card">
+    <h1>Clicker System</h1>
+    <p>Select a page:</p>
+    <div class="links">
+      <a href="student.html">Student Page</a>
+      <a class="secondary" href="display.html">Instructor Display</a>
+    </div>
   </div>
-  <div id="results-panel" class="panel">
-    <button class="refresh-btn" onclick="loadResults()">↻ Refresh Results</button>
-    <div id="results-container"><p class="loading">Loading results…</p></div>
-  </div>
-</div>
-
-<script>
-  /*
-   * API paths are relative — works whether deployed at:
-   *   http://localhost:8080/student-responses/
-   *   http://yourserver/student-responses/
-   */
-  const API = 'api';
-
-  const CHOICES = ['a', 'b', 'c', 'd'];
-  let selectedChoices = {};
-
-  function switchTab(tab) {
-    document.querySelectorAll('.tab-btn').forEach((b, i) =>
-      b.classList.toggle('active', ['quiz','results'][i] === tab)
-    );
-    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-    document.getElementById(`${tab}-panel`).classList.add('active');
-    if (tab === 'results') loadResults();
-  }
-
-  async function loadQuestions() {
-    const container = document.getElementById('questions-container');
-    try {
-      const res  = await fetch(`${API}/questions`);
-      const data = await res.json();
-
-      if (!data.length) {
-        container.innerHTML = '<p class="loading">No questions found.</p>';
-        return;
-      }
-
-      container.innerHTML = data.map(q => `
-        <div class="question-card" id="qcard-${q.questionNo}">
-          <h3>Question ${q.questionNo}</h3>
-          <p>${q.question_text}</p>
-          <div class="choices">
-            ${CHOICES.map(c => `
-              <button class="choice-btn"
-                onclick="selectChoice(${q.questionNo}, '${c}', this)">
-                ${c.toUpperCase()}
-              </button>`).join('')}
-          </div>
-          <button class="submit-btn" id="submit-${q.questionNo}"
-            onclick="submitChoice(${q.questionNo})">
-            Submit Answer
-          </button>
-          <div class="feedback" id="feedback-${q.questionNo}"></div>
-        </div>`).join('');
-
-    } catch (err) {
-      container.innerHTML = `<p class="loading" style="color:#e53e3e">
-        ⚠️ Could not connect to server.<br>
-        Ensure the WAR is deployed and Tomcat is running.</p>`;
-    }
-  }
-
-  function selectChoice(questionNo, choice, btn) {
-    const card = document.getElementById(`qcard-${questionNo}`);
-    if (card.classList.contains('done')) return;
-    card.querySelectorAll('.choice-btn').forEach(b => b.classList.remove('selected'));
-    btn.classList.add('selected');
-    selectedChoices[questionNo] = choice;
-    document.getElementById(`submit-${questionNo}`).style.display = 'inline-block';
-  }
-
-  async function submitChoice(questionNo) {
-    const choice   = selectedChoices[questionNo];
-    const feedback = document.getElementById(`feedback-${questionNo}`);
-    const card     = document.getElementById(`qcard-${questionNo}`);
-    if (!choice) return;
-
-    try {
-      // GET /api/submit?questionNo=1&choice=b  (as required by the spec)
-      const res  = await fetch(`${API}/submit?questionNo=${questionNo}&choice=${choice}`);
-      const data = await res.json();
-
-      if (data.success) {
-        feedback.className = 'feedback success';
-        feedback.textContent = `✅ Answer '${choice.toUpperCase()}' recorded!`;
-        card.classList.add('done');
-        card.querySelectorAll('.choice-btn').forEach(b => b.classList.add('submitted'));
-        document.getElementById(`submit-${questionNo}`).style.display = 'none';
-      } else {
-        feedback.className = 'feedback error';
-        feedback.textContent = `❌ ${data.error}`;
-      }
-    } catch (err) {
-      feedback.className = 'feedback error';
-      feedback.textContent = '❌ Network error — is Tomcat running?';
-    }
-  }
-
-  async function loadResults() {
-    const container = document.getElementById('results-container');
-    container.innerHTML = '<p class="loading">Loading…</p>';
-    try {
-      const res  = await fetch(`${API}/results`);
-      const data = await res.json();
-
-      if (!data.length) {
-        container.innerHTML = '<p class="loading">No results yet.</p>';
-        return;
-      }
-
-      container.innerHTML = data.map(q => {
-        const max  = Math.max(...q.choices.map(c => c.count), 1);
-        const bars = q.choices.map(c => `
-          <div class="bar-row">
-            <span class="bar-label">${c.choice}</span>
-            <div class="bar-track">
-              <div class="bar-fill" style="width:${(c.count/max)*100}%"></div>
-            </div>
-            <span class="bar-count">${c.count}</span>
-          </div>`).join('');
-        const total = q.choices.reduce((s, c) => s + c.count, 0);
-        return `
-          <div class="results-card">
-            <h3>Q${q.questionNo}: ${q.question_text}
-              <span style="font-weight:400;color:#718096;font-size:0.85rem">
-                (${total} response${total !== 1 ? 's' : ''})
-              </span>
-            </h3>
-            ${bars || '<p style="color:#a0aec0;font-size:0.9rem">No responses yet.</p>'}
-          </div>`;
-      }).join('');
-
-    } catch (err) {
-      container.innerHTML = `<p class="loading" style="color:#e53e3e">⚠️ Could not load results.</p>`;
-    }
-  }
-
-  loadQuestions();
-</script>
 </body>
 </html>

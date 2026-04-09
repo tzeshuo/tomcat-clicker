@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Response System</title>
+  <link rel="stylesheet" href="student.css" />
+</head>
+<body>
+  <h1>Student Response System</h1>
+  <p class="subtitle">Select your answer for each question below</p>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('quiz')">Quiz</button>
+    <button class="tab-btn" onclick="switchTab('results')">Results</button>
+  </div>
+
+  <div class="container">
+    <div id="quiz-panel" class="panel active">
+      <div id="questions-container"><p class="loading">Loading questions...</p></div>
+    </div>
+    <div id="results-panel" class="panel">
+      <button class="refresh-btn" onclick="loadResults()">Refresh Results</button>
+      <div id="results-container"><p class="loading">Loading results...</p></div>
+    </div>
+  </div>
+
+  <script src="student.js"></script>
+</body>
+</html>
