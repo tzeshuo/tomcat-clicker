@@ -14,13 +14,18 @@
     table { width: 100%; border-collapse: collapse; margin-top: 16px; }
     th, td { padding: 10px; border-bottom: 1px solid #e2e8f0; text-align: left; }
     .bar { height: 14px; background: #3182ce; border-radius: 8px; display: inline-block; }
+    .topbar { display: flex; justify-content: flex-end; gap: 10px; margin-bottom: 10px; }
     .actions { display: flex; gap: 10px; margin-top: 16px; }
     button { padding: 10px 16px; border: none; border-radius: 8px; background: #3182ce; color: #fff; font-weight: 600; cursor: pointer; }
-    button.secondary { background: #4a5568; }
+    a.home-btn { padding: 10px 16px; border-radius: 8px; background: #805ad5; color: #fff; font-weight: 600; text-decoration: none; display: inline-block; }
   </style>
 </head>
 <body>
   <div class="card">
+    <div class="topbar">
+      <a class="home-btn" href="index.html">Home</a>
+      <a class="home-btn" href="users.html">Registered Users</a>
+    </div>
     <h1 id="q-title">Current Question</h1>
     <p id="q-text" class="muted">Loading...</p>
     <div id="choices" class="choices"></div>
@@ -33,7 +38,7 @@
     </table>
     <div class="actions">
       <button id="next-btn" type="button">Next Question</button>
-      <button id="refresh-btn" class="secondary" type="button">Refresh Now</button>
+      <button id="refresh-btn" type="button">Refresh Now</button>
     </div>
   </div>
   <script src="display.js"></script>

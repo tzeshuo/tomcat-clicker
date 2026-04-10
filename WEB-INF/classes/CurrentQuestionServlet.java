@@ -17,6 +17,9 @@ public class CurrentQuestionServlet extends HttpServlet {
         res.setContentType("application/json");
         res.setCharacterEncoding("UTF-8");
         res.setHeader("Access-Control-Allow-Origin", "*");
+        res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate, max-age=0");
+        res.setHeader("Pragma", "no-cache");
+        res.setDateHeader("Expires", 0);
         PrintWriter out = res.getWriter();
 
         try (Connection conn = DBConnection.getConnection()) {

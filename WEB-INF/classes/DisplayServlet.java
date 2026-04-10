@@ -24,6 +24,9 @@ public class DisplayServlet extends HttpServlet {
         res.setContentType("application/json");
         res.setCharacterEncoding("UTF-8");
         res.setHeader("Access-Control-Allow-Origin", "*");
+        res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate, max-age=0");
+        res.setHeader("Pragma", "no-cache");
+        res.setDateHeader("Expires", 0);
         PrintWriter out = res.getWriter();
 
         String action = req.getParameter("action");
@@ -51,6 +54,9 @@ public class DisplayServlet extends HttpServlet {
         res.setContentType("application/json");
         res.setCharacterEncoding("UTF-8");
         res.setHeader("Access-Control-Allow-Origin", "*");
+        res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate, max-age=0");
+        res.setHeader("Pragma", "no-cache");
+        res.setDateHeader("Expires", 0);
         PrintWriter out = res.getWriter();
 
         String qSql = "SELECT question_text FROM questions WHERE questionNo = ?";
