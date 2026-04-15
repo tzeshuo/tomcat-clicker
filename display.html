@@ -17,6 +17,7 @@
     .topbar { display: flex; justify-content: flex-end; gap: 10px; margin-bottom: 10px; }
     .actions { display: flex; gap: 10px; margin-top: 16px; }
     button { padding: 10px 16px; border: none; border-radius: 8px; background: #3182ce; color: #fff; font-weight: 600; cursor: pointer; }
+    select { padding: 10px 12px; border: 1px solid #cbd5e0; border-radius: 8px; background: #fff; }
     a.home-btn { padding: 10px 16px; border-radius: 8px; background: #805ad5; color: #fff; font-weight: 600; text-decoration: none; display: inline-block; }
   </style>
 </head>
@@ -28,6 +29,7 @@
     </div>
     <h1 id="q-title">Current Question</h1>
     <p id="q-text" class="muted">Loading...</p>
+    <p id="timer-text" class="muted">Timer: --</p>
     <div id="choices" class="choices"></div>
     <p id="q-total" class="muted"></p>
     <table>
@@ -37,6 +39,12 @@
       <tbody id="stats-body"></tbody>
     </table>
     <div class="actions">
+      <label for="duration-select">Timer:</label>
+      <select id="duration-select">
+        <option value="5">5s</option>
+        <option value="10" selected>10s</option>
+        <option value="20">20s</option>
+      </select>
       <button id="next-btn" type="button">Next Question</button>
       <button id="refresh-btn" type="button">Refresh Now</button>
     </div>

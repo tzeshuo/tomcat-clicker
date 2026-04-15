@@ -11,6 +11,10 @@ async function loadDisplay() {
     document.getElementById("q-title").textContent = `Current Question ${data.questionNo}`;
     document.getElementById("q-text").textContent = data.questionText || "Question text not found.";
     document.getElementById("q-total").textContent = `Students answer from Android app using A/B/C/D. Total responses: ${data.total}.`;
+    const timerText = data.acceptingAnswers
+      ? `Timer: ${data.timeRemainingSec}s remaining (duration ${data.durationSec}s)`
+      : `Timer: closed (duration ${data.durationSec}s)`;
+    document.getElementById("timer-text").textContent = timerText;
 
     const choicesEl = document.getElementById("choices");
     choicesEl.innerHTML = data.choices
@@ -39,9 +43,10 @@ async function loadDisplay() {
 
 async function nextQuestion() {
   const nextBtn = document.getElementById("next-btn");
+  const durationSec = document.getElementById("duration-select").value;
   nextBtn.disabled = true;
   try {
-    const res = await fetch(`${API_BASE}?action=next`, { method: "POST" });
+    const res = await fetch(`${API_BASE}?action=next&durationSec=${encodeURIComponent(durationSec)}`, { method: "POST" });
     const data = await res.json();
     if (!res.ok || data.error) {
       throw new Error(data.error || `HTTP ${res.status}`);
@@ -67,4 +72,4 @@ document.getElementById("next-btn").addEventListener("click", nextQuestion);
 document.getElementById("refresh-btn").addEventListener("click", loadDisplay);
 
 loadDisplay();
-setInterval(loadDisplay, 5000);
+setInterval(loadDisplay, 1000);

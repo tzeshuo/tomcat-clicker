@@ -42,6 +42,9 @@ public class SelectServlet extends HttpServlet {
         try (Connection conn = DBConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
+            QuestionStateUtil.TimerSnapshot timer = QuestionStateUtil.getTimerSnapshot(conn);
+            int currentQuestionNo = timer.currentQuestionNo;
+
             int questionNo;
             if (questionNoStr != null && !questionNoStr.trim().isEmpty()) {
                 try {
@@ -52,7 +55,19 @@ public class SelectServlet extends HttpServlet {
                     return;
                 }
             } else {
-                questionNo = QuestionStateUtil.getCurrentQuestionNo(conn);
+                questionNo = currentQuestionNo;
+            }
+
+            if (questionNo != currentQuestionNo) {
+                res.setStatus(409);
+                out.print("{\"error\":\"Question has changed. Refresh and answer the current question.\"}");
+                return;
+            }
+
+            if (!timer.acceptingAnswers) {
+                res.setStatus(409);
+                out.print("{\"error\":\"Question closed. Time is up.\"}");
+                return;
             }
 
             ps.setInt(1, questionNo);

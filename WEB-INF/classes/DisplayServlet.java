@@ -36,11 +36,13 @@ public class DisplayServlet extends HttpServlet {
             return;
         }
 
+        int durationSec = parseDurationSec(req.getParameter("durationSec"));
+
         try (Connection conn = DBConnection.getConnection()) {
             int current = QuestionStateUtil.getCurrentQuestionNo(conn);
             int next = QuestionStateUtil.getNextOrFirstQuestionNo(conn, current);
-            QuestionStateUtil.setCurrentQuestionNo(conn, next);
-            out.print("{\"success\":true,\"questionNo\":" + next + "}");
+            QuestionStateUtil.startQuestionTimer(conn, next, durationSec);
+            out.print("{\"success\":true,\"questionNo\":" + next + ",\"durationSec\":" + durationSec + "}");
         } catch (SQLException e) {
             res.setStatus(500);
             out.print("{\"error\":\"" + escapeJson(e.getMessage()) + "\"}");
@@ -63,7 +65,8 @@ public class DisplayServlet extends HttpServlet {
         String cSql = "SELECT choice, COUNT(*) AS count FROM responses WHERE questionNo = ? GROUP BY choice ORDER BY choice";
 
         try (Connection conn = DBConnection.getConnection()) {
-            int questionNo = QuestionStateUtil.getCurrentQuestionNo(conn);
+            QuestionStateUtil.TimerSnapshot timer = QuestionStateUtil.getTimerSnapshot(conn);
+            int questionNo = timer.currentQuestionNo;
             String questionText = "";
             int total = 0;
 
@@ -100,6 +103,9 @@ public class DisplayServlet extends HttpServlet {
             json.append("\"questionNo\":").append(questionNo).append(",");
             json.append("\"questionText\":\"").append(escapeJson(questionText)).append("\",");
             json.append("\"total\":").append(total).append(",");
+            json.append("\"durationSec\":").append(timer.durationSec).append(",");
+            json.append("\"timeRemainingSec\":").append(timer.timeRemainingSec).append(",");
+            json.append("\"acceptingAnswers\":").append(timer.acceptingAnswers).append(",");
             json.append("\"choices\":[");
 
             for (int i = 0; i < choiceDefs.length; i++) {
@@ -121,6 +127,20 @@ public class DisplayServlet extends HttpServlet {
             res.setStatus(500);
             out.print("{\"error\":\"" + escapeJson(e.getMessage()) + "\"}");
         }
+    }
+
+    private int parseDurationSec(String raw) {
+        if (raw == null || raw.trim().isEmpty()) {
+            return QuestionStateUtil.DEFAULT_DURATION_SEC;
+        }
+        try {
+            int value = Integer.parseInt(raw.trim());
+            if (value == 5 || value == 10 || value == 20) {
+                return value;
+            }
+        } catch (NumberFormatException ignored) {
+        }
+        return QuestionStateUtil.DEFAULT_DURATION_SEC;
     }
 
     private String[][] getChoiceDefs(int questionNo) {

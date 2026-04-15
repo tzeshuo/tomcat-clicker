@@ -8,7 +8,7 @@ import java.sql.SQLException;
  */
 public class DBConnection {
 
-    private static final String DB_URL  = "jdbc:mysql://localhost:3306/student_responses?allowPublicKeyRetrieval=true&useSSL=false&serverTimezone=UTC";
+    private static final String DB_URL  = "jdbc:mysql://localhost:3306/student_responses?allowPublicKeyRetrieval=true&useSSL=false&serverTimezone=Asia/Kuala_Lumpur";
     private static final String DB_USER = "root";      // ← your MySQL username
     private static final String DB_PASS = "xxxx";          // ← your MySQL password
 
